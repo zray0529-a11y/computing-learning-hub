@@ -1,12 +1,101 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-27",
-  "updatedAt": "2026-11-27",
+  "checkedAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
   "updatePolicy": {
     "mode": "scheduled",
     "scheduleLabel": "每周二、周五 09:00（北京时间）"
   },
   "entries": [
+    {
+      "id": "anthropic-team-project-coordinator-20261130",
+      "date": "2026-11-30",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "preview",
+      "statusLabel": "Team / Enterprise Beta · 分阶段开放",
+      "title": "Claude Projects：协调者把连续需求拆成并行线程",
+      "summary": "11 月 30 日，Claude 将新版项目机制扩展到 Team 与 Enterprise 公测。从一个主对话提交相关工作，协调者建立独立线程并跟踪完成情况；云端线程可以在用户关闭电脑后继续。",
+      "mechanism": "项目指令为每个线程提供共同约束，云端线程还可使用项目记忆延续决策。协调者负责分派和汇总，用户能打开具体线程干预。平台同日为企业分析与合规 API 增加新版项目和远程会话的记录能力（Beta），便于区分任务执行与组织治理。",
+      "example": "虚构教学例：课程编辑在一个项目中提出补习题、查链接和修网页三项请求；协调者分别开线程，按共同的验收规则汇总，发现两项改动依赖同一文件时由编辑安排顺序。",
+      "boundary": "新项目不是成员之间共享的项目；旧项目升级可选且受限制。部分保留策略和第三方接入组织不适用。符合条件的 Team 从 12 月 9 日开始默认启用，Enterprise 仍由 Owner 开启。并行会更快消耗用量，不保证线性提速或没有写入冲突；本站未实测。",
+      "sources": [
+        {
+          "label": "Claude 官方公告：2026-11-30",
+          "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+        },
+        {
+          "label": "Claude Platform 更新日志：2026-11-30",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/plfyu8038vg1p0ghs9zbakkdu"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "github-copilot-review-ensemble-20261130",
+      "date": "2026-11-30",
+      "dateLabel": "公告",
+      "vendor": "GitHub",
+      "status": "released",
+      "statusLabel": "已推出三档审查 · 厂商实验",
+      "title": "Copilot 代码审查：多审查者与聚合器分档",
+      "summary": "GitHub 公布重建的 Lite、Balanced 和新增 Max 代码审查档位，以多个独立审查者提高缺陷覆盖，再合成一份审查意见。不同风险的变更可以选择不同的时间与成本预算。",
+      "mechanism": "Lite 使用四个同模型审查实例并投票；Balanced 和 Max 使用模型驱动的聚合器复核、去重与筛选，Max 还组合不同模型。官方比较给出的每次审查成本中位数约为 0.19、1.18、7.90 美元，耗时约 4、4、12 分钟；这是其报告中的测量，不是每次任务的固定报价。",
+      "example": "虚构教学例：普通文案改动用轻量审查，涉及共享数据库事务的改动增加独立审查者，再让聚合者用测试与上下文判断哪些问题值得阻止合并。记录漏报、误报、人工复核时间及费用。",
+      "boundary": "多个模型可能有共同盲区，不能假设统计独立。官方实验中 Lite/Balanced 与 Max 的在线样本不同，结果不可直接视为同条件因果比较；成本中位数不是利润或续费指标。按风险动态选择审查者仍是未来方向；本站未复现实验，人工验收仍必要。",
+      "sources": [
+        {
+          "label": "GitHub 官方工程文章：2026-11-30",
+          "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+        },
+        {
+          "label": "GitHub Copilot 审查官方文档",
+          "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/a2cu897elot1wbp3w267u0hgz"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "deepseek-harness-023-alpha3-20261128",
+      "date": "2026-11-28",
+      "dateLabel": "公告",
+      "vendor": "DeepSeek",
+      "status": "preview",
+      "statusLabel": "Alpha.3 预发布 · 部分插件实验性",
+      "title": "DeepSeek Harness：消息入口、观测事件与运行轨迹",
+      "summary": "0.2.3 Alpha.3 增加实验性即时通讯插件，群聊或私聊可发起任务并接收回复；新增连接器管理入口，扩展会话轨迹、自动化任务输入和可选 SQLite 会话存储。",
+      "mechanism": "插件可以将观测数据送入已有自动化任务，与保存的指令共同投递。会话轨迹按来源展示系统指令更新以及工具变化，可选 SQLite 存储支持事件查询、调用统计与闲置会话归档。发布说明还记录了等待子智能体时误触发循环提醒、远程 MCP 会话失效及待处理消息丢失等修复。",
+      "example": "虚构教学例：课程网站的链接检查器发送一条失败观测，已有自动化任务依据约定核对链接，再通过消息入口反馈；维护者查询事件和重试记录，区分等待、失败与完成。",
+      "boundary": "这只是 Alpha.3 的发布说明，IM 和逐次选择执行环境等仍是实验能力。环境本身的权限依然生效，能接收观测不代表可信数据或幂等执行；自定义插件接口需要迁移。本站未安装或测试，不能据此承诺任务恢复成功率。",
+      "sources": [
+        {
+          "label": "DeepSeek 官方预发布记录：2026-11-28",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/07-databases.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
     {
       "id": "pydantic-pax-harness-beta-20261125",
       "date": "2026-11-25",
