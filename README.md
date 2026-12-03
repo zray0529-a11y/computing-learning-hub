@@ -14,6 +14,8 @@
 
 **[Agent 商业化与数据价值](docs/17-agent-commercialization-and-data-value.md)** · 从业务决策反推数据契约、评测与交付，理解计费单位、另类数据及跨场景复用，并跟踪公开商业案例。
 
+**[从传统 NLP 到大模型：理解、生成与混合智能](docs/18-nlp-and-hybrid-intelligence.md)** · 七张知识卡，理解规则、传统小模型、LLM 与实时状态系统的分工，以及可验证的能力沉淀。
+
 ## 从哪里开始
 
 | 需要 | 入口 |
