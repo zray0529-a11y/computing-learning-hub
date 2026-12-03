@@ -202,6 +202,12 @@
       "description": "从业务动作反推数据契约、交付、计费与评测；滚动核查公开商业案例。"
     },
     {
+      "path": "docs/18-nlp-and-hybrid-intelligence.md",
+      "title": "从传统 NLP 到大模型：混合智能",
+      "group": "frontier",
+      "description": "七张知识卡：NLU、NLG、传统模型、实时状态与可验证的专业能力沉淀。"
+    },
+    {
       "path": "docs/03-learning-method.md",
       "title": "怎样真正学会",
       "group": "practice"
