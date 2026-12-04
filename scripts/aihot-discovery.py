@@ -49,7 +49,7 @@ def discover(payload, limit=10):
         title = item.get("title") if isinstance(item.get("title"), str) else ""
         lowered = title.lower()
         # Financial headlines and popularity alone do not qualify as Agent progress.
-        if any(term in lowered for term in ("ipo", "stock price", "share price", "revenue forecast",
+        if any(term in (lowered + " " + original.lower()) for term in ("ipo", "stock price", "share price", "revenue forecast",
                                               "fundraising", "valuation", "融资", "股价", "上市估值")):
             continue
         if not any(term in lowered for term in TERMS):
