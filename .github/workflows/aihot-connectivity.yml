@@ -12,17 +12,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Resolve and request AIHOT API without publishing response body
+      - name: Check AIHOT DNS, HTTP and JSON without exposing articles
         shell: bash
         run: |
-          set -uo pipefail
-          echo "DNS check:"
-          getent ahostsv4 aihot.news | head -3 || true
-          echo "HTTPS API probe:"
-          curl --compressed --location --retry 0 --connect-timeout 10 --max-time 25 --silent --show-error \
+          set -euo pipefail
+          body="$(mktemp)"
+          headers="$(mktemp)"
+          trap 'rm -f "$body" "$headers"' EXIT
+          echo "DNS:"
+          getent ahostsv4 aihot.news | head -1
+          echo "Request:"
+          status="$(curl --compressed --location --retry 0 --connect-timeout 10 --max-time 25 --silent --show-error \
             --user-agent 'aihot-api/2.0.0' \
             --header 'Accept: application/json' \
-            --output /dev/null \
-            --write-out 'http=%{http_code} remote_ip=%{remote_ip} dns_s=%{time_namelookup} connect_s=%{time_connect} tls_s=%{time_appconnect} total_s=%{time_total}\n' \
-            'https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30'
-          echo "Probe finished (response body was not stored or logged)."
+            --dump-header "$headers" \
+            --output "$body" \
+            --write-out '%{http_code}' \
+            'https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30')"
+          echo "HTTP=$status"
+          test "$status" = 200
+          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print("JSON_valid=yes"); print("root_type="+type(v).__name__); print("top_keys="+",".join(sorted(v)[:12]) if isinstance(v,dict) else "top_keys=none"); print("item_count="+str(len(v.get("items",[]))) if isinstance(v,dict) and isinstance(v.get("items"),list) else "item_count=not_top_level_items")' "$body"
+          echo "Probe passed; no response body or article content was logged."
