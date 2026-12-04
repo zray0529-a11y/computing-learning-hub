@@ -1,35 +1,22 @@
-name: Diagnose AIHOT connectivity
+name: AIHOT discovery source leads
 on:
+  schedule:
+    - cron: '35 0 * * 2,5'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/workflows/aihot-connectivity.yml'
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  probe:
+  discover:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Check AIHOT DNS, HTTP and JSON without exposing articles
+      - uses: actions/checkout@v4
+      - name: Test AIHOT API and extract a small set of source URLs
         shell: bash
         run: |
           set -euo pipefail
-          body="$(mktemp)"
-          headers="$(mktemp)"
-          trap 'rm -f "$body" "$headers"' EXIT
-          echo "DNS:"
-          getent ahostsv4 aihot.news | head -1
-          echo "Request:"
-          status="$(curl --compressed --location --retry 0 --connect-timeout 10 --max-time 25 --silent --show-error \
-            --user-agent 'aihot-api/2.0.0' \
-            --header 'Accept: application/json' \
-            --dump-header "$headers" \
-            --output "$body" \
-            --write-out '%{http_code}' \
-            'https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30')"
-          echo "HTTP=$status"
-          test "$status" = 200
-          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print("JSON_valid=yes"); print("root_type="+type(v).__name__); print("top_keys="+",".join(sorted(v)[:12]) if isinstance(v,dict) else "top_keys=none"); print("item_count="+str(len(v.get("items",[]))) if isinstance(v,dict) and isinstance(v.get("items"),list) else "item_count=not_top_level_items")' "$body"
-          echo "Probe passed; no response body or article content was logged."
+          python3 scripts/aihot-discovery.py
