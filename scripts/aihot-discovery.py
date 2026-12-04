@@ -42,11 +42,17 @@ def discover(payload, limit=10):
         if not isinstance(item, dict) or not isinstance(item.get("links"), dict):
             continue
         original, aihot = safe_url(item["links"].get("original")), safe_url(item["links"].get("aihot"))
-        if not original or not aihot or original in seen:
+        if (not original or not aihot or original in seen
+                or urllib.parse.urlsplit(aihot).hostname != "aihot.news"):
             continue
         # Untrusted title is used only for classification, never printed.
         title = item.get("title") if isinstance(item.get("title"), str) else ""
-        if not any(term in title.lower() for term in TERMS):
+        lowered = title.lower()
+        # Financial headlines and popularity alone do not qualify as Agent progress.
+        if any(term in lowered for term in ("ipo", "stock price", "share price", "revenue forecast",
+                                              "fundraising", "valuation", "融资", "股价", "上市估值")):
+            continue
+        if not any(term in lowered for term in TERMS):
             continue
         seen.add(original)
         found.append({"original": original, "aihot": aihot,
