@@ -1,0 +1,28 @@
+name: Diagnose AIHOT connectivity
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/aihot-connectivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Resolve and request AIHOT API without publishing response body
+        shell: bash
+        run: |
+          set -uo pipefail
+          echo "DNS check:"
+          getent ahostsv4 aihot.news | head -3 || true
+          echo "HTTPS API probe:"
+          curl --compressed --location --retry 0 --connect-timeout 10 --max-time 25 --silent --show-error \
+            --user-agent 'aihot-api/2.0.0' \
+            --header 'Accept: application/json' \
+            --output /dev/null \
+            --write-out 'http=%{http_code} remote_ip=%{remote_ip} dns_s=%{time_namelookup} connect_s=%{time_connect} tls_s=%{time_appconnect} total_s=%{time_total}\n' \
+            'https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30'
+          echo "Probe finished (response body was not stored or logged)."
