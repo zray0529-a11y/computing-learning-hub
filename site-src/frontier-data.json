@@ -1,12 +1,121 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "checkedAt": "2026-12-04",
+  "updatedAt": "2026-12-04",
   "updatePolicy": {
     "mode": "scheduled",
     "scheduleLabel": "每周二、周五 09:00（北京时间）"
   },
   "entries": [
+    {
+      "id": "anthropic-terraform-provider-20261203",
+      "date": "2026-12-03",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "preview",
+      "statusLabel": "Terraform Provider Beta",
+      "title": "Claude Terraform Provider：把 Agent 配置纳入基础设施版本管理",
+      "summary": "Claude Platform 发布 Terraform Provider 公测，可用声明式配置管理组织资源及 Managed Agents 的智能体、环境、技能和保险库等资源。",
+      "mechanism": "通过 Terraform 的配置、计划、审批与应用流程管理资源；Agent 配置改变会产生新的服务端版本，可固定版本以避免运行时随配置无意变化。组织身份和服务账号等访问控制也能纳入同一变更审查流程。",
+      "example": "虚构教学例：教材维护团队将校对智能体的工具列表和沙箱环境写进配置库，先检查变更计划，再由授权人员应用；评测任务固定已验收的智能体版本。",
+      "boundary": "Provider 仍为 Beta，资源参数可能变化，需锁定依赖版本；不同云平台支持的资源不同。声明式配置不能替代任务结果验证，亦不保证运行状态可以随意回滚。本站未实测。",
+      "sources": [
+        {
+          "label": "Claude 官方 Terraform 文档",
+          "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
+        },
+        {
+          "label": "Claude Platform 更新日志：2026-12-03",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "linear-documents-mcp-20261203",
+      "date": "2026-12-03",
+      "dateLabel": "公告",
+      "vendor": "Linear",
+      "status": "released",
+      "statusLabel": "官方宣布扩展 Documents",
+      "title": "Linear Documents：Agent 与人共同维护业务知识",
+      "summary": "Linear 扩展文档功能，将个人草稿、团队流程和组织知识纳入同一工作空间；通过 MCP，智能体能够检索、读取和修改与人类编辑器共享的 Markdown 文档。",
+      "mechanism": "文档可以关联项目、团队或工作空间，并记录历史版本；定时或事件触发的自动化可更新文档。将决策记录与实际任务放在同一业务系统，有助于下一次执行找到有明确归属的上下文。",
+      "example": "虚构教学例：每当展览项目新增已批准的设施任务，智能体更新负责人清单，值班人员核对变更记录后使用；需要撤回时恢复原文档版本。",
+      "boundary": "官方文章为产品说明与内部实践自报；未披露每种套餐的开放范围、并发修改冲突策略或独立效果数据。MCP 写入必须受权限和审核限制，文档版本恢复并不等于撤销外部动作。",
+      "sources": [
+        {
+          "label": "Linear 官方产品文章：Karri Saarinen，2026-12-03",
+          "url": "https://linear.app/now/documents"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/13-security-and-reliability.md",
+        "docs/chapters/07-databases.md"
+      ]
+    },
+    {
+      "id": "openai-dots-expanded-20261202",
+      "date": "2026-12-02",
+      "dateLabel": "公告",
+      "vendor": "OpenAI",
+      "status": "released",
+      "statusLabel": "Plus 等套餐扩大开放 · 部分功能受限",
+      "title": "ChatGPT dots：从单次请求走向持续职责与跨入口状态",
+      "summary": "OpenAI 将常驻智能体 dots 扩大至 Plus 等套餐及更多地区。用户可查看进行中的工作、持续观察事项和近期结果，并在支持的入口与同一个助手交互。",
+      "mechanism": "以用户授权的应用上下文和持续任务为基础，智能体发现变化后提出建议或推进已获准的工作；重要外部动作仍设审批边界。产品层将不同入口的任务进度汇总，区别于一次聊天结束即停止的模式。",
+      "example": "虚构教学例：一个社团让助手持续关注活动报名和场地安排，发现冲突时准备备选方案，管理员批准后才发送通知。",
+      "boundary": "公告描述产品能力而非公开的内部调度协议；不能据此推断精确唤醒频率、持久化实现或执行成功率。支付审批及短信等功能有套餐和地区限制，未来功能不视为已上线。本站未实测。",
+      "sources": [
+        {
+          "label": "OpenAI 官方公告：2026-12-02",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "anthropic-managed-agents-bedrock-20261201",
+      "date": "2026-12-01",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "preview",
+      "statusLabel": "Amazon Bedrock Beta · 支持地区",
+      "title": "Claude Managed Agents on Bedrock：执行工具与云平台身份分离",
+      "summary": "Claude Managed Agents 在 Amazon Bedrock 公测，AWS 运营服务、计费用量并通过 IAM 控制访问，内置工具在客户 AWS 账户或本地机器运行。",
+      "mechanism": "应用通过 Bedrock 端点发送带 AWS 身份签名的请求，SDK 提供智能体、会话和记忆库资源；创建智能体时配置执行身份。由云平台负责服务入口的认证与计费，工具执行范围则另行受执行身份和环境控制。",
+      "example": "虚构教学例：零售企业将库存查询智能体部署在已授权的云账户，给它只读库存权限，补货操作交由另一个经审批的服务执行。",
+      "boundary": "该平台集成处于 Beta，支持地区、资源类型和接口并非与所有 Claude 部署方式相同。AWS IAM 不自动保障任务正确或数据合规，企业仍需审计权限和执行结果。本站未实测。",
+      "sources": [
+        {
+          "label": "Claude 官方 Bedrock 集成说明",
+          "url": "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
+        },
+        {
+          "label": "Claude Platform 更新日志：2026-12-01",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
     {
       "id": "anthropic-team-project-coordinator-20261130",
       "date": "2026-11-30",

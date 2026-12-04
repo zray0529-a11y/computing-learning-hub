@@ -63,6 +63,15 @@
 
 来源：[Apple 官方公告](https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/)、[AP 官方公告](https://www.ap.org/media-center/press-releases/2026/ap-news-is-now-available-through-siri-ai/)、[AIHOT 发现线索](https://aihot.news/items/udpvvb1vrmslfa84tgx93t2ku)。
 
+**面向经营任务的模型评测｜Fireworks SII，2026-12-03公告；2026-12-04核查。** Fireworks 扩展 Specialized Intelligence Index 至20个领域、134项评测。在其中 monday.com 提供的75个工作流任务中，评测不仅比较任务成功率，也分析调用次数；这让模型选择更贴近交付成本，而不是只比较通用问答榜单。
+
+- 买方/使用方与决策：潜在买方是开发或采购企业工作流智能体的团队，使用者是模型与产品工程人员；需要决定哪些模型适合读取、更新工作看板及处理失败。交付物为公开任务评测、对比结果与模型选择参考。具体购买方、订单与独立收费单位未知。
+- 数据来源与权利：评测方称任务来自 monday.com 自身智能体产品的工作类型。公开结果不是客户记录或训练集的授权，完整输入、数据许可和再利用权未核实；不得由此假定可以获取企业私有数据。读取看板属于观测，判断更新条件属于推断，调用写入工具属于执行；并非经营预测。
+- 证据与指标：Fireworks 公告和归属 monday.com 的 SII 专项评测页面为合作方公开评测，非独立客户验收。榜单于12月3日更新：Kimi K3 的任务成功率为76.0%，Claude Opus 5.5 为73.8%；评测方认为领先模型间差距不足以确定质量赢家。在同一项无法完成更新但仍判定通过的任务中，两种模型调用工具的次数明显不同。需单独评测任务结果、无效重试、合规拒绝、人工接管与延迟；不能用成功率推导客户利润或续费。
+- 单位经济性与复制边界：先在同一权限、工具、任务和验收定义下比较每个验收成功任务的总成本，纳入失败重跑和人工复核；实际服务成本、收入与毛利未知。虚构教学例：物流园智能体读取排班后判断能否更新任务，若缺少权限则报告阻塞也可计为合规完成；评测分别统计正确写入、正确阻塞、越权与无效调用。不把调用次数最少直接视为最优。跨业务迁移须重新抽样并测试。
+
+来源：[Fireworks 官方公告](https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work)、[monday.com Agent Tasks 专项评测（SII 托管）](https://fireworks.ai/specialized-intelligence-index/benchmarks/agentic-workflows/monday-com-agent-tasks)、[monday.com 官方产品入口（仅核对工作流产品形态）](https://monday.com/)、[AIHOT 发现线索](https://aihot.news/items/se5rte1whdam0v3yy699kskjz)。
+
 未来案例记录格式：日期、原始来源、买方及业务动作、产品形态、计费单位、数据权利与质量、效果指标及证据级别、单位经济性和复制条件；未知保持未知。优先核对客户披露、监管/财务文件、标准或独立评估，不用新闻热度替代效果。
 
 ## 自测
