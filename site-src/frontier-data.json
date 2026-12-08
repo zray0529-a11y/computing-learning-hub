@@ -1,12 +1,122 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-04",
-  "updatedAt": "2026-12-04",
+  "checkedAt": "2026-12-08",
+  "updatedAt": "2026-12-08",
   "updatePolicy": {
     "mode": "scheduled",
     "scheduleLabel": "每周二、周五 09:00（北京时间）"
   },
   "entries": [
+    {
+      "id": "github-copilot-fusion-routing-20261207",
+      "date": "2026-12-07",
+      "dateLabel": "公告",
+      "vendor": "GitHub",
+      "status": "released",
+      "statusLabel": "已正式提供；工程实践披露",
+      "title": "Copilot Fusion：逐轮选择模型与协作方式，兼顾缓存",
+      "summary": "GitHub 12月7日公开 Fusion 的新工程细节与12月4日评测快照：编码任务按每轮需要选择单模型、分级复核或交叉评审，而非给整次会话固定一套多模型流程。产品正式可用早于本次文章。",
+      "mechanism": "路由器在用户选择的成本档位内决定工作模式与模型角色。低难度直接完成，较难任务由低成本模型起草、只读评判者评分，必要时交给强模型修正；复杂任务可由其他模型家族提出批评再修订。主模型默认保持不变，以降低长历史重新计费的开销；策略版本化，结合端点健康和权限降级并记录回退。",
+      "example": "虚构教学例：修改配置时单模型执行；跨模块迁移时启用独立复核。若会话已很长，先检查切换模型的额外成本，再决定是否升级。最终以回归测试验收。",
+      "boundary": "10月28日已有正式可用公告，12月7日是工程披露而非首次上线。厂商披露的榜单成本基于指定模型、任务及API标价，不是所有用户账单或质量保证；评判者评分不能替代独立测试。本站未复现实验。",
+      "sources": [
+        {
+          "label": "GitHub 官方工程文章：2026-12-07",
+          "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+        },
+        {
+          "label": "GitHub 正式可用公告：2026-10-28",
+          "url": "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "anthropic-tag-readonly-github-20261207",
+      "date": "2026-12-07",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "released",
+      "statusLabel": "Team / Enterprise 已提供",
+      "title": "Claude Tag：协作消息入口与代码写权限解耦",
+      "summary": "管理员可以让 Slack 中的 Claude Tag 只读访问指定 GitHub 仓库，支持业务人员询问代码行为，而不默认授予修改能力。",
+      "mechanism": "将消息入口的使用权限与底层仓库操作权限分别设置。只读授权允许查询仓库信息，但不能据此推送代码或创建 PR；若另有授权则需单独考虑。",
+      "example": "虚构教学例：客服在团队频道询问某个功能的限制，Agent 查代码后给出解释；实际修复由有写权限的工程人员另行处理。",
+      "boundary": "适用于 Team 和 Enterprise；只读不等于无泄露风险，也不自动确保答案准确。其他授权可能允许写操作，需要核对有效权限。本站未实测。",
+      "sources": [
+        {
+          "label": "Claude 官方产品更新：2026-12-07",
+          "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "deepseek-harness-023-alpha4-20261205",
+      "date": "2026-12-05",
+      "dateLabel": "公告",
+      "vendor": "DeepSeek",
+      "status": "experimental",
+      "statusLabel": "Alpha.4 预发布；新增插件为实验性",
+      "title": "DeepSeek Harness：远程执行环境与中断会话续跑",
+      "summary": "0.2.3-alpha.4 新增实验性 Environment 和会话续跑插件，支持 SSH 远程运行部分工具及重启后继续中断会话。",
+      "mechanism": "执行环境插件把文件、搜索和 Shell 等工具动作转向受沙箱策略约束的远端主机；恢复插件提供自动或确认后续跑入口。发布记录还说明程序化工具环境失效时会重建变量和对象句柄，再继续执行。",
+      "example": "虚构教学例：资料整理任务在测试机上运行时被重启，恢复会话后先读取已有任务回执，只补做未完成步骤；写入操作使用幂等标识。",
+      "boundary": "属于 Alpha 预发布，插件仍为实验性。恢复会话和重建工具环境不等于外部副作用恰好执行一次；SSH 访问、远端隔离、权限和重复执行仍需独立验证。本站未实测。",
+      "sources": [
+        {
+          "label": "DeepSeek 官方预发布记录：2026-12-05",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/05-operating-systems.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "anthropic-inference-hook-file-check-20261204",
+      "date": "2026-12-04",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "preview",
+      "statusLabel": "Enterprise Beta",
+      "title": "Claude 文件检查：在上传入库之前设置安全门禁",
+      "summary": "Claude Enterprise 的 Inference hooks 新增文件检查公测，企业可让自身安全端点在受覆盖的文件上传被保存前给出放行或拒绝决定。",
+      "mechanism": "上传阶段由平台读取敏感度标签，并把文件检查消息传给组织安全服务器；只有开启内容传输时才包含完整文件。服务端在配置的时间内返回判定，超时按故障策略处理；可通过影子模式、角色及比例配置逐步验证。",
+      "example": "虚构教学例：企业先用影子模式统计合成测试文件被误拦截的比例，再启用阻断策略；无权限的敏感测试文件不进入后续文档工作流。",
+      "boundary": "公测仅覆盖符合条件的企业及指定上传路径，并非所有文件访问；部分企业套餐不可用。上传时向组织端点发送的字段及其留存仍需审查，不能把门禁当成完整的数据隔离保证。",
+      "sources": [
+        {
+          "label": "Claude Platform 更新日志：2026-12-04",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "Claude 官方文件检查文档",
+          "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/06-networks.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
     {
       "id": "anthropic-terraform-provider-20261203",
       "date": "2026-12-03",
