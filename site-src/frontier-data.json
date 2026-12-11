@@ -1,12 +1,132 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-08",
-  "updatedAt": "2026-12-08",
+  "checkedAt": "2026-12-11",
+  "updatedAt": "2026-12-11",
   "updatePolicy": {
     "mode": "scheduled",
     "scheduleLabel": "每周二、周五 09:00（北京时间）"
   },
   "entries": [
+    {
+      "id": "anthropic-duet-ga-20261210",
+      "date": "2026-12-10",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "released",
+      "statusLabel": "结束研究预览；指定订阅开放",
+      "title": "Claude Duet：主动发现任务与跨产品持续协调",
+      "summary": "12月10日取消等待名单，面向支持地区的 Pro、Max、Ultra、Team 用户开放。更新将主动发现、执行、审批和任务可视化串成持续工作体验。",
+      "mechanism": "云端运行环境持续读取已授权工具，依据上下文判断何时提醒或准备成果；用户可设置常规动作规则，对高风险操作保留审批。可协调 Claude Code 会话与项目，通过任务页查看进度，并在远程浏览器中接管操作后交回。",
+      "example": "虚构教学例：展览活动协调助手发现会议与运输安排冲突，先准备两套调整方案，在获得负责人批准后才发出变更通知，并记录待办。",
+      "boundary": "企业套餐仍须申请私测，欧洲经济区、英国、瑞士暂未开放；使用量与 Claude、Claude Code 共享额度。安全检查与主动判断不是正确性保证，不应默认授权敏感动作。",
+      "sources": [
+        {
+          "label": "Claude 官方公告：2026-12-10",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/wewrt2p0z437mwrvo6z7j2yvk"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "anthropic-async-tools-20261209",
+      "date": "2026-12-09",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "released",
+      "statusLabel": "Messages API 正式；Managed Agents Beta",
+      "title": "Claude 异步工具：执行未完成时不阻塞对话",
+      "summary": "12月9日 Messages API 增加异步自定义工具；Managed Agents 同日推出异步工具公测。区别于只把多个调用一起发出，Agent 可以在慢任务未完成时继续处理其他工作或用户消息。",
+      "mechanism": "Messages API 客户端先回传 running 状态，后续按原调用关联发送进度与最终结果；当没有可推进的工作时模型调用应用声明的等待工具。应用负责运行、超时与状态追踪。托管版本在会话创建时开启，由服务端脚本协调内置、MCP 与自定义工具，客户端仍需处理相应结果和审批事件。",
+      "example": "虚构教学例：分析助手启动耗时五分钟的统计作业，同时整理报告框架；作业返回后根据真实结果补充图表，未收到完成回执前不宣称成功。",
+      "boundary": "Messages API 并不替应用保持连接、运行任务或自动管理超时；托管功能仍为 Beta。停止模型回合不等于外部任务取消；涉及写入需独立审批、幂等键、取消及结果核验。具体模型和平台支持范围以文档为准。",
+      "sources": [
+        {
+          "label": "Claude 官方平台更新：2026-12-09",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "Messages API 异步工具文档",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools"
+        },
+        {
+          "label": "Managed Agents 异步工具文档",
+          "url": "https://platform.claude.com/docs/en/managed-agents/async-tools"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "anthropic-custom-tool-permission-20261209",
+      "date": "2026-12-09",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "preview",
+      "statusLabel": "Managed Agents Beta",
+      "title": "Claude 自定义工具：调用决策与真正执行分离",
+      "summary": "12月9日 Managed Agents 将权限策略扩展到应用自行执行的自定义工具，允许逐次判断、逐次审批或直接放行。",
+      "mechanism": "服务端依据策略给出允许、拒绝或请求确认的结果，客户端必须检查该结果再调用实际业务接口。未设置策略的自定义工具默认直接放行；应在配置及应用执行层显式控制高风险能力。",
+      "example": "虚构教学例：库存助手可自动查询存量，但提交调拨申请前须获得审批，应用还需校验库存范围和审批对应的参数，拒绝重复提交。",
+      "boundary": "Beta；模型或服务端的权限判断不替代业务系统授权。不同云平台有差异；默认放行不适合所有工具。未实际测试接口，不保证分类器拦截所有危险请求。",
+      "sources": [
+        {
+          "label": "Claude 官方平台更新：2026-12-09",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "label": "官方权限策略文档",
+          "url": "https://platform.claude.com/docs/en/managed-agents/permission-policies"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "google-gemini-agent-minis-20261209",
+      "date": "2026-12-09",
+      "dateLabel": "公告",
+      "vendor": "Google",
+      "status": "preview",
+      "statusLabel": "主 Agent 全球分阶段开放；minis 预览",
+      "title": "Gemini minis：共享工作空间中的独立 Agent 身份",
+      "summary": "Google 12月9日启动面向企业的 Gemini agent 全球扩展，新增个人和团队 minis，后者在预览中拥有独立企业身份与可审计的工作入口。",
+      "mechanism": "通用 Agent 跨设备延续云端任务和技能，个人 mini 按委派权限工作；团队 mini 拥有专用 Workspace 账户和邮箱，默认不访问私人信息，仅接收显式共享资源。管理层可管控身份、工具、费用及敏感动作审批，任务运行在隔离环境。",
+      "example": "虚构教学例：给供应商协调 mini 一个团队邮箱和共享采购文件夹，让它发现缺件并起草催办通知；财务明细未授权则不能读，发出外部通知仍按审批规则执行。",
+      "boundary": "个人与团队 minis 在公告时为预览，未来十天逐步推出，不是所有客户立即可用。第三方模型须管理员开启；OpenAI 模型仅为后续预览计划。官方安全设计说明不是独立安全审计或经营效果证据。",
+      "sources": [
+        {
+          "label": "Google Cloud 官方公告：2026-12-09，Thomas Kurian",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+        },
+        {
+          "label": "Google 官方管理文档",
+          "url": "https://docs.cloud.google.com/gemini/enterprise/docs/manage-web-app-features"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/rjdpdvv4uc198f149sjdwrxvm"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
     {
       "id": "github-copilot-fusion-routing-20261207",
       "date": "2026-12-07",
