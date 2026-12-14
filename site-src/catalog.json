@@ -208,6 +208,12 @@
       "description": "七张知识卡：NLU、NLG、传统模型、实时状态与可验证的专业能力沉淀。"
     },
     {
+      "path": "docs/19-jepa-intact-and-multimodal.md",
+      "title": "JEPA、INTACT 与多模态路线",
+      "group": "frontier",
+      "description": "区分 embedding、JEPA、INTACT 与 VL-JEPA，理解表征预测、直接控制和状态—行动—结果数据。"
+    },
+    {
       "path": "docs/03-learning-method.md",
       "title": "怎样真正学会",
       "group": "practice"
