@@ -163,6 +163,9 @@ SSE与WebSocket的额外定义依据：[WHATWG标准](https://html.spec.whatwg.o
 | token | 模型使用的离散输入输出单位 | 不总等于一个汉字或单词 |
 | embedding／嵌入 | 把对象映射到向量表示 | 语义相似不等于事实相同 |
 | Transformer | 以注意力等结构处理序列表示的网络架构 | 架构名称不是可靠性等级 |
+| [JEPA](19-jepa-intact-and-multimodal.md) | 在表征空间预测目标表征的一类架构与训练思路 | 使用 embedding，不是替代 embedding；不自动获得因果理解 |
+| [INTACT](19-jepa-intact-and-multimodal.md) | 联合训练局部变化与目标条件的视觉控制方法 | 无候选搜索不等于没有预测、规划或计算 |
+| [VL-JEPA](19-jepa-intact-and-multimodal.md) | 预测答案的语义表征、需要时再解码文字的视觉语言研究 | 与 INTACT 解决不同问题，不等于通用 VLM 已被替代 |
 | 上下文 context | 当前调用中提供给模型的信息 | 与长期保存的资料不同 |
 | KV cache | 复用生成过程中部分注意力计算的缓存 | 不等于长期知识库 |
 | SFT | 利用监督示例微调模型参数 | 不保证所有新任务都正确 |

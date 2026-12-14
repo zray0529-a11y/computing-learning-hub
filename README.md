@@ -16,6 +16,8 @@
 
 **[从传统 NLP 到大模型：理解、生成与混合智能](docs/18-nlp-and-hybrid-intelligence.md)** · 七张知识卡，理解规则、传统小模型、LLM 与实时状态系统的分工，以及可验证的能力沉淀。
 
+**[JEPA、INTACT 与多模态路线](docs/19-jepa-intact-and-multimodal.md)** · 分清 embedding、表征预测与直接控制；用建筑类比和流程图理解 INTACT 的贡献，核对仿真、真机与 VL-JEPA 的证据边界。
+
 ## 从哪里开始
 
 | 需要 | 入口 |
