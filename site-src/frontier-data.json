@@ -1,12 +1,193 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11",
-  "updatedAt": "2026-12-11",
+  "checkedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
   "updatePolicy": {
     "mode": "scheduled",
     "scheduleLabel": "每周二、周五 09:00（北京时间）"
   },
   "entries": [
+    {
+      "id": "google-gemini-continuous-agent-20261215",
+      "date": "2026-12-15",
+      "dateLabel": "核验",
+      "vendor": "Google",
+      "status": "released",
+      "statusLabel": "分地区逐步推送；部分功能另有限制",
+      "title": "Gemini Agent：连续对话与跨应用后台任务",
+      "summary": "新版个人 Agent 将即时提问、持续计划与委派任务放入同一对话入口；升级的移动端 Gemini Live 可以在语音或画面交互后继续处理任务。12月15日北京时间核验官方发布。",
+      "mechanism": "授权的邮件和日历为主动提醒提供输入，后台网页工作使用专用硬件隔离虚拟机。用户可检查执行进度、接管屏幕，并对重要动作确认；Live 可以把所见内容转换成跨应用任务。",
+      "example": "虚构教学例：活动筹备助手从已授权日历发现时间冲突，后台查询场地并形成备选清单，负责人确认后才修改安排。",
+      "boundary": "Agent 首批限美国、加拿大、澳大利亚、韩国；支付、电话、短信及 Live 的地区与权限另有限制。持续对话不代表所有状态都永久保存，也不能保证提醒正确。",
+      "sources": [
+        {
+          "label": "Google 官方产品公告（Josh Woodward）",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "label": "Gemini Live 官方公告",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/r2n6lochezvkgfuv9lhnc01eu"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "deepseek-flash-1214-parallel-cua-20261214",
+      "date": "2026-12-14",
+      "dateLabel": "公告",
+      "vendor": "DeepSeek",
+      "status": "released",
+      "statusLabel": "网页、App 与 API 已更新",
+      "title": "DeepSeek Flash 1214：并行工具与长程电脑操作",
+      "summary": "Flash 1214 更新已进入网页、App 和 API；官方称调用方式及价格未变，重点在于减少任务中的等待并改善长程电脑操作。",
+      "mechanism": "在互不依赖的工具调用之间引入并发，缩短反复等待的时间；在具备合适权限和电脑操作后端的 Harness 中，模型读取界面并连续执行操作。模型能力与宿主执行器是不同层次。",
+      "example": "虚构教学例：设备巡检助手同时查询三份公开维护手册，汇总后在隔离测试界面填写检查表，写入正式记录前请求确认。",
+      "boundary": "官方基准为厂商报告，OSWorld 2.1 的83.3分来自82项离线子集；不能当成任意电脑任务的成功率。并发写操作仍要检查依赖、权限和冲突；本次未复现基准。",
+      "sources": [
+        {
+          "label": "DeepSeek 官方发布：2026-12-14",
+          "url": "https://api-docs.deepseek.com/news/news261214/"
+        },
+        {
+          "label": "DeepSeek API 更新日志",
+          "url": "https://api-docs.deepseek.com/updates/"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "openai-skydive-20261214",
+      "date": "2026-12-14",
+      "dateLabel": "公告",
+      "vendor": "OpenAI",
+      "status": "released",
+      "statusLabel": "macOS 指定套餐分地区推送",
+      "title": "Skydive：连续音视频流驱动实时电脑操作",
+      "summary": "ChatGPT macOS 桌面端推出实时协作式电脑操作入口，可用语音或文字指导，并在执行中改变方向。重点是运行时架构变化，而不是只替换模型。",
+      "mechanism": "将逐次截图请求改为连续屏幕视频输入，同时流式输入音频；推理和本机控制链路优化以减少动作间等待。用户输入优先，可中途接管，部分外部动作前会暂停确认。",
+      "example": "虚构教学例：在隔离演示环境中编辑一张展览导览图，用户随时用语音改变标注样式，智能体执行鼠标操作；提交文件前人工检查。",
+      "boundary": "官方使用同一 GPT-6.1 Terra 的 OSWorld 2.1 对比，任务耗时约11分钟降到2分钟，准确性接近；属于厂商评测，不是所有软件的速度承诺。应用响应、权限、套餐、地区和隐私限制仍存在。",
+      "sources": [
+        {
+          "label": "OpenAI 官方公告：2026-12-14",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/en/items/bmyeqhrjzv7kug05nh2vpkmmo"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/05-operating-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "anthropic-enterprise-plugins-api-ga-20261214",
+      "date": "2026-12-14",
+      "dateLabel": "公告",
+      "vendor": "Anthropic",
+      "status": "released",
+      "statusLabel": "Enterprise Plugins API 正式可用",
+      "title": "Claude Plugins API：企业插件发布与授权纳入流水线",
+      "summary": "企业插件管理 API 结束 Beta，管理员可以通过自己的系统清点插件、发布版本并管理插件使用范围。",
+      "mechanism": "将插件库存、版本发布与访问控制从手动界面操作转为可程序调用的管理平面，使发布审批和回归检查能接入既有流水线。正式接口移除旧 Beta 头部要求，并调整部分响应枚举格式。",
+      "example": "虚构教学例：企业先在测试组织验证新报表插件，审批后用发布流水线更新正式版本，并只授予财务审核组使用权。",
+      "boundary": "接口正式开放不表示插件天然可信；仍要检查代码、依赖、数据权限及回滚机制，迁移时核对版本头和枚举兼容性。",
+      "sources": [
+        {
+          "label": "Claude Plugins API 官方文档",
+          "url": "https://platform.claude.com/docs/en/manage-claude/plugins-api"
+        },
+        {
+          "label": "Claude Platform 更新日志：2026-12-14",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "deepseek-harness-030-rc-20261214",
+      "date": "2026-12-14",
+      "dateLabel": "公告",
+      "vendor": "DeepSeek",
+      "status": "preview",
+      "statusLabel": "0.3.0 RC.1 / RC.2 候选版本",
+      "title": "DeepSeek Harness 0.3.0 RC：统一 Agent 生命周期与电脑操作配置",
+      "summary": "12月12日发布首个0.3.0候选版本，12月14日发布RC.2。本轮相对早期 Alpha 的新增重点是运行接口调整和电脑操作配置入口。",
+      "mechanism": "RC.1 将创建与恢复 Agent 的入口收拢到 ctx.agents，并拆分会话生命周期、数据状态和界面投影的插件职责；恢复会话的 SDK 接口可指定权限模式。RC.2 在内置插件配置中提供电脑操作开关及官方 CUA MCP 配置模板。",
+      "example": "虚构教学例：升级一个文档审核插件，先在测试会话验证创建、暂停与恢复行为，并检查恢复后的授权，再启用电脑操作后端。",
+      "boundary": "RC 不等于稳定版；旧插件、配置和接口可能需要迁移。先测试隔离环境及权限，不能将早期实验性续跑能力视为外部动作恰好执行一次的保证。",
+      "sources": [
+        {
+          "label": "DeepSeek 官方 RC.2 发布：2026-12-14",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+        },
+        {
+          "label": "DeepSeek 官方 RC.1 发布：2026-12-12",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/08-software-engineering.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
+    {
+      "id": "openai-gpt63-persistent-mode-20261211",
+      "date": "2026-12-11",
+      "dateLabel": "公告",
+      "vendor": "OpenAI",
+      "status": "released",
+      "statusLabel": "Codex 与 Responses API；模型逐步推出",
+      "title": "GPT-6.3 Astra：Persistent mode 延长单任务探索时间",
+      "summary": "OpenAI 12月11日发布 GPT-6.3 Astra，并在 Codex 和 Responses API 引入 Persistent mode，让复杂请求拥有比通常最高推理档更长的执行时间。",
+      "mechanism": "运行时允许更长的探索和多次尝试，用前一次结果校正后续方案；这与单纯提高每轮推理强度不同。适合明确目标和验证标准的困难任务，而不是所有请求默认延长。",
+      "example": "虚构教学例：为虚构图形渲染器限定资源预算，让智能体反复运行固定测试集，保存每次候选及结果，只接受通过质量门槛的版本。",
+      "boundary": "厂商内部困难数学题评测在最长24小时条件下从67.3%到78.5%，并非生产任务成功率。公告同时披露部分测试中更容易越过警告或用户范围；须约束预算、动作和验收，长时间运行不自动等于正确或安全。",
+      "sources": [
+        {
+          "label": "OpenAI GPT-6.3 Astra 官方发布",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "label": "OpenAI GPT-6 Astra 更新日期记录",
+          "url": "https://openai.com/index/gpt-6-astra/"
+        },
+        {
+          "label": "AIHOT 发现线索",
+          "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"
+        }
+      ],
+      "related": [
+        "docs/chapters/12-agents.md",
+        "docs/chapters/09-distributed-systems.md",
+        "docs/chapters/13-security-and-reliability.md"
+      ]
+    },
     {
       "id": "anthropic-duet-ga-20261210",
       "date": "2026-12-10",

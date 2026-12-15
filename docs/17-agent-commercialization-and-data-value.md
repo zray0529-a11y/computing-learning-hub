@@ -109,6 +109,15 @@
 
 来源：[OpenAI 官方研究公告（合作方披露）](https://openai.com/index/reconstructing-molecular-structures-with-ai/)、[AIHOT 发现线索](https://aihot.news/items/gpctlsa4h4p5xxrwbmzeen0ud)。
 
+**电脑操作的执行环境与资源计费｜Modal Windows Sandboxes，2026-12-14公开 Beta；2026-12-15核查。** Modal 公布可通过与 Linux Sandbox 相同的 API 创建独立 Windows Server 2025 microVM，并通过文件系统快照复用安装好的软件环境。此案例关注 Agent 执行环境的交付和报价，不将预览产品当成已实现的经营收益。
+
+- 买方/使用方与决策：潜在买方为需要 Windows 应用测试、桌面自动化或电脑操作智能体的开发团队；需要选择本机、常驻远程桌面或按需隔离实例。交付是可按任务启动的 Windows 运行环境，而不是智能体结果本身；Windows Beta 的实际购买方与客户数量未知。
+- 收费与数据权利：官方公开 CPU 每 CPU 秒0.00005913美元、内存每 GiB 秒0.00000667美元；CPU 按预留与实际用量中较大者计费，包含相对 Linux CPU 标价1.5倍的 Windows 许可成本，内存暂不支持突发扩容。通用定价页说明执行环境按资源时间计费，模型 API 则按 token。供应商声明 Windows Server 已授权，不由此推断第三方桌面软件的商业许可、客户输入数据权利或再分发权。任务屏幕及日志属于观测，模型选择动作属于推断，写入或运行应用属于执行，不等于经营预测。
+- 指标与证据：Modal 官方页面属于同一厂商的报价和机制披露，尚非独立客户验收。Windows 版的实测启动时长、成功率、真实账单、续费、利润和实际隔离效果未知。应测量 CPU 活跃时间、内存驻留时间、重试率、合格任务成本及安全事件。
+- 单位经济性与复制边界：虚构教学例，某测试任务用1个计费 CPU 300秒、预留4 GiB 内存600秒，按上述单价计算环境成本约0.03375美元，未计模型、存储、网络、最低资源预留、软件许可与人工复核；这是教学假设，不是报价承诺或实测账单。不同软件的授权、图形加速、内存峰值、可复现状态与安全隔离须另行评测。
+
+来源：[Modal Windows Sandboxes 公告（2026-12-14）](https://modal.com/blog/windows-sandboxes-available-beta)、[Modal 官方定价](https://modal.com/pricing)、[Modal Sandbox 产品说明](https://modal.com/products/sandboxes)、[AIHOT 发现线索](https://aihot.news/en/items/smjrtakw0zn4pt8hbr0w6t9m7)。
+
 未来案例记录格式：日期、原始来源、买方及业务动作、产品形态、计费单位、数据权利与质量、效果指标及证据级别、单位经济性和复制条件；未知保持未知。优先核对客户披露、监管/财务文件、标准或独立评估，不用新闻热度替代效果。
 
 ## 自测
